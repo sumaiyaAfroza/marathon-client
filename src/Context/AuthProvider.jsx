@@ -24,10 +24,10 @@ const AuthProvider = ({ children }) => {
     setLoading(true);
     return createUserWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
-        // Update user profile with displayName and photoURL
+        
         return updateProfile(userCredential.user, {
           displayName: name,
-          photoURL: photoURL || null, // Fallback to null if photoURL is empty
+          photoURL: photoURL || null, 
         }).then(() => userCredential);
       });
   };
@@ -41,7 +41,7 @@ const AuthProvider = ({ children }) => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setLoading(false);
-      console.log('Current User:', currentUser); // Debugging
+      console.log('Current User:', currentUser); 
     });
     return () => unsubscribe();
   }, []);
