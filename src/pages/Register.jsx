@@ -96,6 +96,7 @@ const Register = () => {
                       type="text"
                       className="peer placeholder-transparent h-10 w-full border-b-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-rose-600 dark:focus:border-rose-500 bg-transparent"
                       placeholder="User Name"
+                      required
                     />
                     <label
                       htmlFor="name"
@@ -115,6 +116,7 @@ const Register = () => {
                       type="text"
                       className="peer placeholder-transparent h-10 w-full border-b-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-rose-600 dark:focus:border-rose-500 bg-transparent"
                       placeholder="Photo URL"
+                      required
                     />
                     <label
                       htmlFor="photo"
@@ -134,6 +136,7 @@ const Register = () => {
                       type="text"
                       className="peer placeholder-transparent h-10 w-full border-b-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-rose-600 dark:focus:border-rose-500 bg-transparent"
                       placeholder="Email address"
+                      required
                     />
                     <label
                       htmlFor="email"
@@ -153,6 +156,7 @@ const Register = () => {
                       type="password"
                       className="peer placeholder-transparent h-10 w-full border-b-2 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-rose-600 dark:focus:border-rose-500 bg-transparent"
                       placeholder="Password"
+                      required
                     />
                     <label
                       htmlFor="password"

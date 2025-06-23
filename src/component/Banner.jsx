@@ -1,113 +1,326 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
-import { Typewriter } from 'react-simple-typewriter';
+
 
 const banners = [
-  {
-    id: 1,
-    image: 'https://i.ibb.co/vvQQJBwT/slider1.jpg',
-    alt: 'Banner 1',
-    title: 'Discover Your Hobby',
-    description: 'Explore new passions and make your free time fun and fulfilling.',
-    buttonText: 'Explore Now',
-  },
-  {
-    id: 2,
-    image: 'https://i.ibb.co/nMM2kjfn/slider2.jpg',
-    alt: 'Banner 2',
-    title: 'Creative Arts',
-    description: 'Unleash your creativity with painting, drawing, and more!',
-    buttonText: 'Start Creating',
-  },
-  {
-    id: 3,
-    image: 'https://i.ibb.co/Kx5tbmHV/slider3.jpg',
-    alt: 'Banner 3',
-    title: 'Join Our Community',
-    description: 'Connect with hobbyists around the world and share your journey.',
-    buttonText: 'Join Now',
-  },
+    {
+        id: 1,
+        image: 'https://i.ibb.co/TMp0rDBp/istockphoto-533993716-612x612.jpg',
+        alt: 'Lost Keys',
+        title: 'Run for a Cause',
+        subtitle: 'Join our global marathon movement and support health, education, and community building.',
+        buttonText: 'join the Race'
+    },
+    {
+        id: 2,
+        image: 'https://i.ibb.co/mFNpXh57/istockphoto-1317274421-612x612.jpg',
+        alt: 'Found Wallet',
+        title: 'Every Step Counts',
+        subtitle: 'Train, track, and triumph in your own way. Whether it’s 5K or 42K, you’re a champion.',
+        buttonText: 'Start Training',
+    },
+    {
+        id: 3,
+        image: 'https://i.ibb.co/20k1dS6m/istockphoto-143921828-612x612.jpg',
+        alt: 'Lost Pet',
+        title: 'Finish Line Awaits',
+        subtitle:  'Celebrate every mile with the community. Achieve your personal best and go beyond.',
+        buttonText: 'Explore Events'
+    },
+    {
+        id: 4,
+        image: 'https://i.ibb.co/yFWNCzw1/MARATHON-TRAINING-header.png',
+        alt: 'Marathon Event',
+        title: 'Join Our Upcoming Marathon!',
+        subtitle: 'Run for a cause. Connect, compete, and celebrate with the community.',
+        buttonText: 'Join Marathon'
+     
+    },
 ];
 
 export default function Banner() {
-  const [current, setCurrent] = useState(0);
+    const [current, setCurrent] = useState(0);
+    const [isPaused, setIsPaused] = useState(false);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrent((prev) => (prev === banners.length - 1 ? 0 : prev + 1));
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
+    useEffect(() => {
+        if (isPaused) return;
+        const interval = setInterval(() => {
+            setCurrent((prev) => (prev === banners.length - 1 ? 0 : prev + 1));
+        }, 4000);
+        return () => clearInterval(interval);
+    }, [isPaused]);
 
-  const prevSlide = () =>
-    setCurrent(current === 0 ? banners.length - 1 : current - 1);
-  const nextSlide = () =>
-    setCurrent(current === banners.length - 1 ? 0 : current + 1);
+    const prevSlide = () => setCurrent(current === 0 ? banners.length - 1 : current - 1);
+    const nextSlide = () => setCurrent(current === banners.length - 1 ? 0 : current + 1);
 
-  return (
-    <div className="relative w-full max-w-7xl mx-auto bg-white dark:bg-gray-900 rounded-xl overflow-hidden shadow-md flex flex-col md:flex-row min-h-[300px] sm:min-h-[400px] md:min-h-[500px]">
-      {/* Text section */}
-      <div className="flex flex-col justify-center items-start p-4 sm:p-6 md:p-8 w-full md:w-1/2 z-10 bg-white dark:bg-gray-900">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4 transition-all duration-500">
-          <Typewriter
-            words={[banners[current].title]}
-            loop={1}
-            cursor
-            cursorStyle="_"
-            typeSpeed={60}
-            deleteSpeed={50}
-            delaySpeed={2000}
-          />
-        </h1>
-        <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 mb-4 sm:mb-6 transition-all duration-500">
-          {banners[current].description}
-        </p>
-        <div className="group relative">
-          <button className="bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 text-white px-4 sm:px-5 py-2 rounded-md transition text-sm sm:text-base">
-            {banners[current].buttonText}
-          </button>
-          <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block px-3 py-1 text-sm text-white bg-gray-800 dark:bg-gray-700 rounded-md shadow-lg">
-            {banners[current].buttonText}
-          </span>
+    return (
+        <div
+            className="relative w-full h-[400px] sm:h-[500px] md:h-[650px] overflow-hidden rounded-3xl shadow-2xl"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+        >
+            {banners.map((banner, index) => (
+                <div
+                    key={banner.id}
+                    className={`absolute top-0 left-0 w-full h-full transition-all duration-1000 ease-in-out ${
+                        index === current ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+                    }`}
+                >
+                    <img
+                        src={banner.image}
+                        alt={banner.alt}
+                        className="w-full h-full object-cover brightness-75"
+                    />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white bg-gradient-to-t from-black/80 via-black/50 to-transparent">
+                        <div className="relative max-w-3xl px-4">
+                            <h2
+                                className={`text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 drop-shadow-2xl ${
+                                    index === current ? 'animate-slideIn' : ''
+                                }`}
+                            >
+                                {banner.title}
+                            </h2>
+                            <p
+                                className={`text-lg sm:text-xl md:text-2xl font-medium mb-8 drop-shadow-lg ${
+                                    index === current ? 'animate-slideIn' : ''
+                                }`}
+                            > 
+                                {banner.subtitle}
+                            </p>
+                            <div className="text-center">
+                                    <button
+                                        className={`px-10 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-full text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105 ${
+                                            index === current ? 'animate-bounceIn' : ''
+                                        }`}
+                                    >
+                                        {banner.buttonText || 'Find Now'}
+                                    </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            ))}
+
+            {/* Slide Controls */}
+            <button
+                onClick={prevSlide}
+                className="absolute left-6 top-1/2 transform -translate-y-1/2 bg-gray-900/70 hover:bg-gray-900/90 p-4 rounded-full text-white z-10 transition-all duration-300 hover:scale-110 shadow-md"
+                aria-label="Previous slide"
+            >
+                <ChevronLeftIcon className="w-8 h-8" />
+            </button>
+            <button
+                onClick={nextSlide}
+                className="absolute right-6 top-1/2 transform -translate-y-1/2 bg-gray-900/70 hover:bg-gray-900/90 p-4 rounded-full text-white z-10 transition-all duration-300 hover:scale-110 shadow-md"
+                aria-label="Next slide"
+            >
+                <ChevronRightIcon className="w-8 h-8" />
+            </button>
+
+            {/* Indicator Dots */}
+            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-4">
+                {banners.map((_, index) => (
+                    <button
+                        key={index}
+                        onClick={() => setCurrent(index)}
+                        className={`w-4 h-4 rounded-full transition-all duration-300 shadow-sm ${
+                            index === current
+                                ? 'bg-blue-500 scale-150'
+                                : 'bg-gray-300/60 hover:bg-gray-200/80'
+                        }`}
+                        aria-label={`Go to slide ${index + 1}`}
+                    />
+                ))}
+            </div>
+
+            {/* Animation Styles */}
+            <style>
+                {`
+                    @keyframes slideIn {
+                        from {
+                            opacity: 0;
+                            transform: translateY(20px);
+                        }
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+                    @keyframes bounceIn {
+                        from {
+                            opacity: 0;
+                            transform: scale(0.8);
+                        }
+                        to {
+                            opacity: 1;
+                            transform: scale(1);
+                        }
+                    }
+                    .animate-slideIn {
+                        animation: slideIn 0.8s ease-out;
+                    }
+                    .animate-bounceIn {
+                        animation: bounceIn 0.6s ease-out;
+                    }
+                `}
+            </style>
         </div>
-      </div>
-
-      {/* Image slider section */}
-      <div className="relative w-full md:w-1/2 h-[200px] sm:h-[300px] md:h-full">
-        {banners.map((banner, index) => (
-          <img
-            key={banner.id}
-            src={banner.image}
-            alt={banner.alt}
-            className={`absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-1000 ${
-              index === current ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        ))}
-        {/* Navigation Buttons */}
-        <div className="group relative">
-          <button
-            onClick={prevSlide}
-            className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 bg-gray-800 dark:bg-gray-700 bg-opacity-50 p-2 rounded-full text-white z-20"
-          >
-            <ChevronLeftIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
-          <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block px-3 py-1 text-sm text-white bg-gray-800 dark:bg-gray-700 rounded-md shadow-lg">
-            Previous Slide
-          </span>
-        </div>
-        <div className="group relative">
-          <button
-            onClick={nextSlide}
-            className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 bg-gray-800 dark:bg-gray-700 bg-opacity-50 p-2 rounded-full text-white z-20"
-          >
-            <ChevronRightIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
-          <span className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block px-3 py-1 text-sm text-white bg-gray-800 dark:bg-gray-700 rounded-md shadow-lg">
-            Next Slide
-          </span>
-        </div>
-      </div>
-    </div>
-  );
+    );
 }
+
+
+
+
+// import React, { useState, useEffect } from 'react';
+// import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
+// import { Link } from 'react-router';
+
+// const banners = [
+//     {
+//         id: 1,
+//         image: 'https://www.nebeep.com/content/uploads/2019/09/50-forgotten-places-to-look-when-you-lose-something.jpg',
+//         alt: 'Lost Keys',
+//         title: 'Lost Something? Find It Here!',
+//         subtitle: 'Report your lost items and reconnect with what matters.',
+//     },
+//     {
+//         id: 2,
+//         image: 'https://vantagepointrecovery.com/wp-content/uploads/2020/05/bigstock-Helping-Hand-1682222-1024x768.jpg',
+//         alt: 'Found Wallet',
+//         title: 'Found an Item? Help Others!',
+//         subtitle: 'Post found items and help reunite them with their owners.',
+//     },
+//     {
+//         id: 3,
+//         image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80',
+//         alt: 'Lost Pet',
+//         title: 'Reunite with Your Loved Ones',
+//         subtitle: 'From pets to personal items, we help you recover what’s yours.',
+//     },
+// ];
+
+// export default function Banner() {
+//     const [current, setCurrent] = useState(0);
+//     const [isPaused, setIsPaused] = useState(false);
+
+//     useEffect(() => {
+//         if (isPaused) return;
+//         const interval = setInterval(() => {
+//             setCurrent((prev) => (prev === banners.length - 1 ? 0 : prev + 1));
+//         }, 4000);
+//         return () => clearInterval(interval);
+//     }, [isPaused]);
+
+//     const prevSlide = () => setCurrent(current === 0 ? banners.length - 1 : current - 1);
+//     const nextSlide = () => setCurrent(current === banners.length - 1 ? 0 : current + 1);
+
+//     return (
+//         <div
+//             className="relative w-full h-[400px] sm:h-[500px] md:h-[650px] overflow-hidden rounded-3xl shadow-2xl"
+//             onMouseEnter={() => setIsPaused(true)}
+//             onMouseLeave={() => setIsPaused(false)}
+//         >
+//             {banners.map((banner, index) => (
+//                 <div
+//                     key={banner.id}
+//                     className={`absolute top-0 left-0 w-full h-full transition-all duration-1000 ease-in-out ${
+//                         index === current ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+//                     }`}
+//                 >
+//                     <img
+//                         src={banner.image}
+//                         alt={banner.alt}
+//                         className="w-full h-full object-cover brightness-75"
+//                     />
+//                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white bg-gradient-to-t from-black/80 via-black/50 to-transparent">
+//                         <div className="relative max-w-3xl px-4">
+//                             <h2
+//                                 className={`text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 drop-shadow-2xl ${
+//                                     index === current ? 'animate-slideIn' : ''
+//                                 }`}
+//                             >
+//                                 {banner.title}
+//                             </h2>
+//                             <p
+//                                 className={`text-lg sm:text-xl md:text-2xl font-medium mb-8 drop-shadow-lg ${
+//                                     index === current ? 'animate-slideIn' : ''
+//                                 }`}
+//                             >
+//                                 {banner.subtitle}
+//                             </p>
+//                             <div className='text-end'>
+//                                 <button
+//                                     className={`px-10 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-full text-lg font-semibold shadow-lg transition-all duration-300 transform hover:scale-105 ${
+//                                         index === current ? 'animate-bounceIn' : ''
+//                                     }`}
+//                                 >
+//                                     <Link to="/allItems" className="text-white">
+//                                         Find Now
+//                                     </Link>
+//                                 </button>
+//                             </div>
+//                         </div>
+//                     </div>
+//                 </div>
+//             ))}
+//             <button
+//                 onClick={prevSlide}
+//                 className="absolute left-6 top-1/2 transform -translate-y-1/2 bg-gray-900/70 hover:bg-gray-900/90 p-4 rounded-full text-white z-10 transition-all duration-300 hover:scale-110 shadow-md"
+//                 aria-label="Previous slide"
+//             >
+//                 <ChevronLeftIcon className="w-8 h-8" />
+//             </button>
+//             <button
+//                 onClick={nextSlide}
+//                 className="absolute right-6 top-1/2 transform -translate-y-1/2 bg-gray-900/70 hover:bg-gray-900/90 p-4 rounded-full text-white z-10 transition-all duration-300 hover:scale-110 shadow-md"
+//                 aria-label="Next slide"
+//             >
+//                 <ChevronRightIcon className="w-8 h-8" />
+//             </button>
+//             <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-4">
+//                 {banners.map((_, index) => (
+//                     <button
+//                         key={index}
+//                         onClick={() => setCurrent(index)}
+//                         className={`w-4 h-4 rounded-full transition-all duration-300 shadow-sm ${
+//                             index === current
+//                                 ? 'bg-blue-500 scale-150'
+//                                 : 'bg-gray-300/60 hover:bg-gray-200/80'
+//                         }`}
+//                         aria-label={`Go to slide ${index + 1}`}
+//                     />
+//                 ))}
+//             </div>
+//             <style>
+//                 {`
+//                     @keyframes slideIn {
+//                         from {
+//                             opacity: 0;
+//                             transform: translateY(20px);
+//                         }
+//                         to {
+//                             opacity: 1;
+//                             transform: translateY(0);
+//                         }
+//                     }
+//                     @keyframes bounceIn {
+//                         from {
+//                             opacity: 0;
+//                             transform: scale(0.8);
+//                         }
+//                         to {
+//                             opacity: 1;
+//                             transform: scale(1);
+//                         }
+//                     }
+//                     .animate-slideIn {
+//                         animation: slideIn 0.8s ease-out;
+//                     }
+//                     .animate-bounceIn {
+//                         animation: bounceIn 0.6s ease-out;
+//                     }
+//                 `}
+//             </style>
+//         </div>
+//     );
+// }

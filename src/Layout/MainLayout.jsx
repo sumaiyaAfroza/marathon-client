@@ -1,8 +1,11 @@
 import React, { use } from 'react'
 import { Outlet } from 'react-router'
 import Navbar from '../component/Navbar'
-import Footer from '../pages/Footer'
+
 import { ThemeContext } from '../Context/Theme'
+import Footer from '../component/Footer'
+
+
 
 
 
@@ -13,6 +16,9 @@ const MainLayout = () => {
        
        <Navbar></Navbar>
        <Outlet></Outlet>
+       {/* <MarathonFAQs></MarathonFAQs> */}
+    
+    
        <Footer></Footer>
         
     </div>
