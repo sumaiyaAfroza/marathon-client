@@ -165,24 +165,3 @@ const DetailsMarathon = () => {
 
 export default DetailsMarathon;
 
-// import axios from 'axios'
-// import React, { useEffect, useState } from 'react'
-// import { useParams } from 'react-router'
-
-// const DetailsMarathon = () => {
-//     const {id} = useParams()
-//     const [singleMarathonData,setSingleMarathonData] = useState({})
-//     console.log(singleMarathonData)
-//     const {title,location,distance,description,image,startRegDate,endRegDate,marathonStartDat} = singleMarathonData
-     
-//     useEffect(()=>{
-//         axios.get(`${import.meta.env.VITE_SERVER}/marathon/${id}`)
-//         .then(res => setSingleMarathonData(res.data))
-//     },[id])
-
-//   return (
-//     <div> 
-//     </div>
-//   )
-// }
-// export default DetailsMarathon

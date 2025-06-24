@@ -42,7 +42,6 @@ export const router = createBrowserRouter([
             {
                 path:'/marathon/:id',
                 element: <PrivateRoute> <DetailsMarathon></DetailsMarathon> </PrivateRoute>,
-                
             },
             {
                 path:'/marathonRegister/:id',
