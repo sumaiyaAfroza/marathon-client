@@ -11,6 +11,8 @@ import DashboardLayout from "../Layout/DashboardLayout";
 import AddMarathon from "../component/AddMarathon";
 import MyMarathonList from "../component/MyMarathonList";
 import MyApplyList from "../component/MyApplyList";
+import DetailsMarathon from "../component/DetailsMarathon";
+import RegisterMarathon from "../component/RegisterMarathon";
 
 
 export const router = createBrowserRouter([
@@ -33,7 +35,19 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/marathons',
-                Component: Marathons
+                Component: Marathons,
+                loader: ()=> fetch('http://localhost:3000/marathons'),
+                hydrateFallbackElement:<span className="loading loading-bars loading-xl"></span> 
+            },
+            {
+                path:'/marathon/:id',
+                element: <PrivateRoute> <DetailsMarathon></DetailsMarathon> </PrivateRoute>,
+                
+            },
+            {
+                path:'/marathonRegister/:id',
+                element: < PrivateRoute>  <RegisterMarathon></RegisterMarathon></PrivateRoute>
+
             },
             {
                 path:'/dashboard',

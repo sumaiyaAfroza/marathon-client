@@ -1,11 +1,13 @@
 import React, { useContext } from 'react';
-import { Link, useNavigate } from 'react-router'; // Fixed import to use react-router-dom
+import { Link, useLocation, useNavigate } from 'react-router'; // Fixed import to use react-router-dom
 import { AuthContext } from '../Context/AuthProvider';
 import { toast } from 'react-toastify';
 
 const Login = () => {
   const { googleLogin, login } = useContext(AuthContext);
+  const location = useLocation()
   const navigate = useNavigate();
+  const from = location.state?.from.pathname || '/'
 
   const handleLogin = (e) => {
   e.preventDefault();
@@ -15,7 +17,7 @@ const Login = () => {
   login(email, password)
     .then((result) => {
       console.log('Login Successful:', result.user);
-      navigate('/');
+      navigate(from, {replace: true} );
     })
     .catch((error) => {
       console.error('Login Error:', error.message);
