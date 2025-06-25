@@ -13,9 +13,7 @@ const Marathons = () => {
           <SingleMarathon key={data._id} data={data}></SingleMarathon>
         )
       }
-      
     </div>
   )
 }
-
 export default Marathons

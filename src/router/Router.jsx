@@ -14,6 +14,7 @@ import MyApplyList from "../component/MyApplyList";
 import DetailsMarathon from "../component/DetailsMarathon";
 import RegisterMarathon from "../component/RegisterMarathon";
 import axios from "axios";
+import Sort from "../component/Sort";
 
 
 export const router = createBrowserRouter([
@@ -27,6 +28,10 @@ export const router = createBrowserRouter([
                
             },
             {
+                path:'/marathonSort',
+                Component: Sort,
+            },
+            {
                 path:'/login',
                 Component: Login
             },
@@ -38,8 +43,6 @@ export const router = createBrowserRouter([
                 path: '/marathons',
                 Component: Marathons,
                 loader: ()=> axios(`${import.meta.env.VITE_SERVER}/marathons`),
-                
-                    // fetch('http://localhost:3000/marathons'),
                 hydrateFallbackElement:<span className="loading loading-bars loading-xl"></span> 
             },
             {

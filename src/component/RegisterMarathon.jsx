@@ -58,7 +58,7 @@ const RegisterMarathon = () => {
       </div>
 
       {/* Form */}
-      <form onSubmit={handleRegister} className="w-full md:w-1/2 border p-6 rounded-lg bg-white shadow-md space-y-4">
+      <form onSubmit={handleRegister} className="w-full bg-white dark:bg-gray-900  md:w-1/2 border p-6 rounded-lg shadow-md space-y-4">
         <h2 className="text-xl font-bold mb-4">Marathon Registration</h2>
 
         {/* Email */}
@@ -66,7 +66,7 @@ const RegisterMarathon = () => {
           <label className="block mb-1 font-medium">Email:</label>
           <input
             type="text"
-            className="w-full p-2 border rounded bg-gray-100"
+            className="w-full p-2 border rounded text-gray-800 dark:text-gray-200"
             readOnly
             defaultValue={user?.email}
           />
@@ -74,10 +74,10 @@ const RegisterMarathon = () => {
 
         {/* Marathon Title */}
         <div>
-          <label className="block mb-1 font-medium">Marathon Title:</label>
+          <label className="block  mb-1 font-medium">Marathon Title:</label>
           <input
             type="text"
-            className="w-full p-2 border rounded bg-gray-100"
+            className="w-full p-2 border rounded text-gray-800 dark:text-gray-200"
             readOnly
             defaultValue={title}
           />
@@ -88,7 +88,7 @@ const RegisterMarathon = () => {
           <label className="block mb-1 font-medium">Start Date:</label>
           <input
             type="text"
-            className="w-full p-2 border rounded bg-gray-100"
+            className="w-full p-2 border rounded text-gray-800 dark:text-gray-200"
             readOnly
             value={startRegDate ? format(new Date(startRegDate), 'dd MMM yyyy, hh:mm a') : ''}
           />
