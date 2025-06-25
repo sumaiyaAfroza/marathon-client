@@ -30,10 +30,6 @@ const AddMarathon = () => {
         };
         console.log(marathon)
 
-
-        // axios.post(`http://localhost:3000/marathons`, marathon)
-        // .then(data => console.log(data?.data))
-
         try {
             const res = await axios.post(`${import.meta.env.VITE_SERVER}/marathons`, marathon)
             // .then(data => console.log(data?.data))

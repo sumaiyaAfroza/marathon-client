@@ -8,6 +8,7 @@ const DetailsMarathon = () => {
     const { id } = useParams();
     // const navigate = useNavigate();
     const [singleMarathonData, setSingleMarathonData] = useState({});
+    // console.log(singleMarathonData)
     const [timeLeft, setTimeLeft] = useState({
         days: 0,
         hours: 0,
@@ -26,7 +27,8 @@ const DetailsMarathon = () => {
         startRegDate ,
         endRegDate ,
         marathonStartDate ,
-        registrationsCount = 0
+        totalRegistration,
+
     } = singleMarathonData;
 
     useEffect(() => {
@@ -65,11 +67,8 @@ const DetailsMarathon = () => {
         setIsRegistrationOpen(now >= startDate && now <= endDate);
     }, [startRegDate, endRegDate]);
 
-    // const handleRegister = () => {
-    //     if (isRegistrationOpen) {
-    //         navigate(`/marathons/${id}/register`);
-    //     }
-    // };
+
+    
 
     return (
         <div className="max-w-2xl mx-auto p-4">
@@ -89,7 +88,7 @@ const DetailsMarathon = () => {
             {/* Registration Count */}
             <div className="border-t border-b border-gray-200 py-4 my-4">
                 <p className="font-semibold">
-                    Total Registrations Count: {registrationsCount}
+                    Total Registrations Count: {totalRegistration}
                 </p>
             </div>
             

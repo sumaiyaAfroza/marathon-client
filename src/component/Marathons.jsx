@@ -9,7 +9,7 @@ const Marathons = () => {
   return (
     <div className='grid grid-cols-3 gap-4'>
       {
-        marathonData.map(data=> 
+        marathonData.data.map(data=> 
           <SingleMarathon key={data._id} data={data}></SingleMarathon>
         )
       }
