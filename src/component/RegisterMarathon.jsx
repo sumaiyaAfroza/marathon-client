@@ -10,7 +10,7 @@ const RegisterMarathon = () => {
   const { user } = useContext(AuthContext);
   const { id } = useParams();
   const [item, setItem] = useState({});
-  const { title, startRegDate } = item;
+  const { title,marathonStartDate } = item;
 
   // fetch marathon info
   useEffect(() => {
@@ -29,13 +29,15 @@ const RegisterMarathon = () => {
       email: user?.email,
       marathonId: id,
       marathonTitle: item.title,
-      startRegDate: item.startRegDate,
+      marathonStartDate: item.marathonStartDate,
+    //   startRegDate: item.startRegDate,
       firstName: form.firstName.value,
       lastName: form.lastName.value,
       number: form.number.value,
       info: form.information.value,
       registeredAt: new Date()
     };
+    console.log(registration)
 
     try {
       const res = await axios.post(`${import.meta.env.VITE_SERVER}/registerMarathon/${id}`, registration);
@@ -90,7 +92,9 @@ const RegisterMarathon = () => {
             type="text"
             className="w-full p-2 border rounded text-gray-800 dark:text-gray-200"
             readOnly
-            value={startRegDate ? format(new Date(startRegDate), 'dd MMM yyyy, hh:mm a') : ''}
+            value={marathonStartDate ? format(new Date(marathonStartDate), 'dd MMM yyyy, hh:mm a'):''}
+
+            // value={startRegDate ? format(new Date(startRegDate), 'dd MMM yyyy, hh:mm a') : ''}
           />
         </div>
 

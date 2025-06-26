@@ -78,7 +78,8 @@ export const router = createBrowserRouter([
             },
             {
                 path:'/dashboard/my-applies',
-                Component: MyApplyList
+                loader: ()=> axios(`${import.meta.env.VITE_SERVER}/marathonRegister`),
+               element: <PrivateRoute><MyApplyList></MyApplyList></PrivateRoute>
             }
             // Add more nested dashboard routes like:
             // { path: 'profile', element: <Profile /> }

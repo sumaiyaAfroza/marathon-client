@@ -4,8 +4,6 @@ import axios from 'axios'
 import SingleMarathon from './SingleMarathon'
 
 const Sort = () => {
-    const {user} = use(AuthContext)
-
     const [item,setItem] = useState([])
     
     useEffect(()=>{
@@ -31,4 +29,4 @@ const Sort = () => {
   )
 }
 
-export default Sort
+export default Sort  
