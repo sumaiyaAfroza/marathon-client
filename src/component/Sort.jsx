@@ -9,9 +9,8 @@ const Sort = () => {
     useEffect(()=>{
       const fetchSortItem = async ()=>{
         try {
-          const response = await axios.get(`${import.meta.env.VITE_SERVER}/marathons?sort=date-desc&limit=6`);
-          const sorted = response.data.sort((a,b)=> b.createdAt.localeCompare(a.createdAt));
-          setItem(sorted.slice(0,6))
+          const response = await axios.get(`${import.meta.env.VITE_SERVER}/marathons?sort=-createdAt&limit=6`);
+          setItem(response?.data.slice(0,6))
         } catch (error) {
           console.log(error)
         }

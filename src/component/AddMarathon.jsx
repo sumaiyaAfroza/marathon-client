@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import axios from "axios";
+import { AuthContext } from "../Context/AuthProvider";
 
 const AddMarathon = () => {
+    const {user} = use(AuthContext)
     const [formData, setFormData] = useState({
         title: "",
         location: "",
@@ -27,6 +29,7 @@ const AddMarathon = () => {
             ...formData,
             createdAt: new Date(),
             totalRegistration: 0,
+            email: user.email, 
         };
         console.log(marathon)
 

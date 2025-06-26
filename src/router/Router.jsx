@@ -15,6 +15,7 @@ import DetailsMarathon from "../component/DetailsMarathon";
 import RegisterMarathon from "../component/RegisterMarathon";
 import axios from "axios";
 import Sort from "../component/Sort";
+import { User } from "lucide-react";
 
 
 export const router = createBrowserRouter([
@@ -78,7 +79,6 @@ export const router = createBrowserRouter([
             },
             {
                 path:'/dashboard/my-applies',
-                loader: ()=> axios(`${import.meta.env.VITE_SERVER}/marathonRegister`),
                element: <PrivateRoute><MyApplyList></MyApplyList></PrivateRoute>
             }
             // Add more nested dashboard routes like:
