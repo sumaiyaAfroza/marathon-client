@@ -2,6 +2,7 @@ import React, { useEffect, useContext, useState } from 'react';
 import { AuthContext } from '../Context/AuthProvider';
 import axios from 'axios';
 import { FaCalendarAlt, FaUser, FaEdit, FaTrash } from 'react-icons/fa';
+import Swal from 'sweetalert2'
 
 const MyApplyList = () => {
   const { user } = useContext(AuthContext);
@@ -22,6 +23,54 @@ const MyApplyList = () => {
     }
   }, [user?.email]);
 
+  // const handleDelete=async(id)=>{
+  //     try {
+  //       axios.delete(`${import.meta.env.VITE_SERVER}/deleteRegister/${id}`)
+        
+  //     } catch (error) {
+  //       console.log(error,'error hoise')
+        
+  //     }
+  
+  //   }
+
+
+  
+
+const handleDelete = async (id) => {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: "You won't be able to undo this!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Yes, delete it!'
+  }).then(async (result) => {
+    if (result.isConfirmed) {
+      try {
+        await axios.delete(`${import.meta.env.VITE_SERVER}/deleteRegister/${id}`);
+  // ✅ Remove from UI
+        setApplyList(prev => prev.filter(item => item._id !== id));
+        
+        // Optional: success message
+        Swal.fire(
+          'Deleted!',
+          'Your registration has been deleted.',
+          'success'
+        );
+
+      } catch (error) {
+        console.log('Delete error:', error);
+        Swal.fire(
+          'Failed!',
+          'Something went wrong. Try again later.',
+          'error'
+        );
+      }
+    }
+  });
+};
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold mb-6">My Applied Marathons</h1>
@@ -61,7 +110,7 @@ const MyApplyList = () => {
                     <button className="text-blue-500 hover:underline flex items-center gap-1">
                       <FaEdit /> Edit
                     </button>
-                    <button className="text-red-500 hover:underline flex items-center gap-1">
+                    <button onClick={()=> handleDelete(item._id)} className="text-red-500 hover:underline flex items-center gap-1">
                       <FaTrash /> Delete
                     </button>
                   </div>
@@ -82,45 +131,3 @@ const MyApplyList = () => {
 };
 
 export default MyApplyList;
-
-
-
-
-
-
-// import React, { useEffect, useContext, useState } from 'react';
-// import { AuthContext } from '../Context/AuthProvider'
-// import axios from 'axios';
-
-
-// const MyApplyList = () => {
-//   const {user} = useContext(AuthContext)
-//   const [applyList,setApplyList] = useState([])
-   
-//    useEffect(() => {
-//     const fetchList = async () => {
-//       try {
-//         const res = await axios.get(`${import.meta.env.VITE_SERVER}/marathonRegister?email=${user.email}`);
-//         console.log(res?.data)
-//         setApplyList(res?.data)
-//       } catch (error) {
-//         console.error('Error fetching marathon list:', error);
-//       }
-//     };
-
-//     if (user?.email) {
-//       fetchList();
-//     }
-//   }, [user?.email]);
-   
-
-
-//   return (
-//     <div>
-       
-      
-//     </div>
-//   )
-// }
-
-// export default MyApplyList
