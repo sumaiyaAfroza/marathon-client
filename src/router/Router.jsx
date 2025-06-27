@@ -15,7 +15,7 @@ import DetailsMarathon from "../component/DetailsMarathon";
 import RegisterMarathon from "../component/RegisterMarathon";
 import axios from "axios";
 import Sort from "../component/Sort";
-import { User } from "lucide-react";
+import UpdateApply from "../component/UpdateApply";
 
 
 export const router = createBrowserRouter([
@@ -58,7 +58,8 @@ export const router = createBrowserRouter([
             {
                 path:'/dashboard',
                 element: <PrivateRoute><Dashboard></Dashboard></PrivateRoute>
-            }
+            },
+           
         ] 
     },
     { 
@@ -81,7 +82,12 @@ export const router = createBrowserRouter([
             {
                 path:'/dashboard/my-applies',
                element: <PrivateRoute><MyApplyList></MyApplyList></PrivateRoute>
+            },
+             {
+                path:'/dashboard/updateApply/:id',
+                element: <PrivateRoute> <UpdateApply></UpdateApply></PrivateRoute>
             }
+            
         ]
     },
 
