@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from 'react';
 import { AuthContext } from '../Context/AuthProvider';
 import axios from 'axios';
 import { FaEdit, FaTrash } from 'react-icons/fa';
+import Swal from 'sweetalert2';
 
 const MyMarathonList = () => {
   const { user } = useContext(AuthContext);
@@ -23,6 +24,43 @@ const MyMarathonList = () => {
       fetchList();
     }
   }, [user?.email]);
+
+  const handleDelete = async (id) => {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: "You won't be able to undo this!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Yes, delete it!'
+  }).then(async (result) => {
+    if (result.isConfirmed) {
+      try {
+        await axios.delete(`${import.meta.env.VITE_SERVER}/deleteMarathon/${id}`);
+  // ✅ Remove from UI
+        setList(prev => prev.filter(item => item._id !== id));
+        
+        // Optional: success message
+        Swal.fire(
+          'Deleted!',
+          'Your registration has been deleted.',
+          'success'
+        );
+
+      } catch (error) {
+        console.log('Delete error:', error);
+        Swal.fire(
+          'Failed!',
+          'Something went wrong. Try again later.',
+          'error'
+        );
+      }
+    }
+  });
+};
+
+ 
 
 
   return (
@@ -58,7 +96,7 @@ const MyMarathonList = () => {
                     <button className="flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 rounded text-sm">
                       <FaEdit /> Update
                     </button>
-                    <button  className="flex items-center gap-1 bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-sm">
+                    <button onClick={()=>handleDelete(data._id)} className="flex items-center gap-1 bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-sm">
                       <FaTrash /> Delete
                     </button>
                   </td>
