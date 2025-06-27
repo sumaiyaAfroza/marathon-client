@@ -10,15 +10,19 @@ Modal.setAppElement('#root'); // Ensure this is set for accessibility
 
 const MyApplyList = () => {
   const { user } = useContext(AuthContext);
-  const [applyList, setApplyList] = useState([]);
+  // const [applyList, setApplyList] = useState([]);
   const [selectedItem, setSelectedItem] = useState(null);
   const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [search,setSearch] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     const fetchList = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_SERVER}/marathonRegister?email=${user.email}`);
-        setApplyList(res?.data);
+        const res = await axios.get(`${import.meta.env.VITE_SERVER}/marathonRegister?email=${user.email}`,
+         { params: {search: searchQuery}}
+        );
+        setSearch(res?.data);
       } catch (error) {
         console.error('Error fetching marathon list:', error);
       }
@@ -27,7 +31,7 @@ const MyApplyList = () => {
     if (user?.email) {
       fetchList();
     }
-  }, [user?.email]);
+  }, [user?.email,searchQuery]);
 
   const handleDelete = async (id) => {
     Swal.fire({
@@ -42,7 +46,7 @@ const MyApplyList = () => {
       if (result.isConfirmed) {
         try {
           await axios.delete(`${import.meta.env.VITE_SERVER}/deleteRegister/${id}`);
-          setApplyList(prev => prev.filter(item => item._id !== id));
+          setSearch(prev => prev.filter(item => item._id !== id));
           Swal.fire('Deleted!', 'Your registration has been deleted.', 'success');
         } catch (error) {
           console.log('Delete error:', error);
@@ -66,16 +70,30 @@ const MyApplyList = () => {
   const refreshList = async () => {
     try {
       const res = await axios.get(`${import.meta.env.VITE_SERVER}/marathonRegister?email=${user.email}`);
-      setApplyList(res?.data);
+      setSearch(res?.data);
     } catch (error) {
       console.error('Error refreshing list:', error);
     }
   };
 
+  const handleSearch = (e) =>{
+    setSearchQuery(e.target.value)
+  }
+
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold mb-6">My Applied Marathons</h1>
+      <div>
+        <input
+            type="text"
+            placeholder="🔎 Search by title or location..."
+            value={searchQuery}
+            onChange={handleSearch}
+            className="w-full max-w-xs border border-gray-300 dark:border-gray-600 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
+          />
+      </div>
       <div className="overflow-x-auto">
+
         <table className="min-w-full bg-white text-black rounded-lg overflow-hidden shadow">
           <thead>
             <tr className="bg-gray-100 text-sm uppercase text-left">
@@ -87,7 +105,7 @@ const MyApplyList = () => {
             </tr>
           </thead>
           <tbody>
-            {applyList.length > 0 ? applyList.map((item, index) => (
+            {search.length > 0 ? search.map((item, index) => (
               <tr key={index} className="border-b hover:bg-gray-50">
                 <td className="px-6 py-4">🏃‍♂️ {item.marathonTitle}</td>
                 <td className="px-6 py-4">
