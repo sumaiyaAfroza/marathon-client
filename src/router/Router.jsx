@@ -16,6 +16,7 @@ import RegisterMarathon from "../component/RegisterMarathon";
 import axios from "axios";
 import Sort from "../component/Sort";
 import UpdateApply from "../component/UpdateApply";
+import UpdateMarathon from "../component/UpdateMarathon";
 
 
 export const router = createBrowserRouter([
@@ -78,6 +79,10 @@ export const router = createBrowserRouter([
                 path:'/dashboard/my-marathons',
                 // loader:({params})=>axios(`${import.meta.env.VITE_SERVER}/dashboard/my-marathons/${params.id}`),  
                 Component: MyMarathonList
+            },
+            {
+                path:'/dashboard/updateMarathon/:id',
+                element: <PrivateRoute> <UpdateMarathon> </UpdateMarathon></PrivateRoute>
             },
             {
                 path:'/dashboard/my-applies',

@@ -81,18 +81,18 @@ const MyApplyList = () => {
   }
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-6">My Applied Marathons</h1>
-      <div>
+    <div className="p-6 bg-blue-200">
+      <h1 className="text-2xl text-center  font-bold mb-6">My Applied Marathons</h1>
+      <div className='text-center'>
         <input
             type="text"
             placeholder="🔎 Search by title or location..."
             value={searchQuery}
             onChange={handleSearch}
-            className="w-full max-w-xs border border-gray-300 dark:border-gray-600 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full max-w-xs text-center border border-gray-300 dark:border-gray-600 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-violet-500"
           />
       </div>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto mt-10">
 
         <table className="min-w-full bg-white text-black rounded-lg overflow-hidden shadow">
           <thead>
