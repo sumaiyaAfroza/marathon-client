@@ -81,7 +81,7 @@ const MyApplyList = () => {
   }
 
   return (
-    <div className="p-6 bg-blue-200">
+    <div className="p-6 bg-blue-100 dark:shadow-2xs dark:bg-gray-800">
       <h1 className="text-2xl text-center  font-bold mb-6">My Applied Marathons</h1>
       <div className='text-center'>
         <input
@@ -94,9 +94,9 @@ const MyApplyList = () => {
       </div>
       <div className="overflow-x-auto mt-10">
 
-        <table className="min-w-full bg-white text-black rounded-lg overflow-hidden shadow">
+        <table className="min-w-full dark:bg-gray-700 dark:text-white bg-white text-black rounded-lg overflow-hidden shadow">
           <thead>
-            <tr className="bg-gray-100 text-sm uppercase text-left">
+            <tr className="bg-gray-100 dark:bg-gray-700 text-black border-2 dark:text-white dark:border-2 text-sm uppercase text-left">
               <th className="px-6 py-4">Marathon</th>
               <th className="px-6 py-4">Date</th>
               <th className="px-6 py-4">Participant</th>
@@ -104,9 +104,9 @@ const MyApplyList = () => {
               <th className="px-6 py-4">Actions</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody >
             {search.length > 0 ? search.map((item, index) => (
-              <tr key={index} className="border-b hover:bg-gray-50">
+              <tr key={index} className="border-b ">
                 <td className="px-6 py-4">🏃‍♂️ {item.marathonTitle}</td>
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-2">

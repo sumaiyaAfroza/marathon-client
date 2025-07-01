@@ -43,10 +43,10 @@ const MyMarathonList = () => {
   };
 
   return (
-    <div className="p-6 bg-blue-200">
+    <div className="p-6 bg-blue-100 dark:bg-gray-700">
       <h1 className="text-2xl font-bold mb-6">Your Created Marathons</h1>
 
-      <div className="overflow-x-auto rounded-lg shadow-lg">
+      <div className="overflow-x-auto rounded-lg p-2 shadow-lg">
         <table className="min-w-full text-left bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
           <thead className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 uppercase text-sm">
             <tr>
@@ -59,16 +59,16 @@ const MyMarathonList = () => {
             </tr>
           </thead>
 
-          <tbody className="text-gray-800 dark:text-gray-100">
+          <tbody className="text-gray-800 dark:text-white">
             {list.length > 0 ? (
               list.map((data, idx) => (
-                <tr key={idx} className="border-t hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                <tr key={idx} className="border-t hover:bg-gray-50 dark:hover:bg-gray-800  transition">
                   <td className="text-center border px-3">{idx + 1}</td>
-                  <td className="border px-3">{data.title}</td>
-                  <td className="border px-3">{data.marathonStartDate}</td>
-                  <td className="border px-3">{data.distance}</td>
-                  <td className="border px-3">{data.location}</td>
-                  <td className="border px-3 text-center">
+                  <td className="border py-2 px-2">{data.title}</td>
+                  <td className="border py-2 px-2">{data.marathonStartDate}</td>
+                  <td className="border py-2 px-2">{data.distance}</td>
+                  <td className="border py-2 px-2">{data.location}</td>
+                  <td className="border py-2 px-2 text-center">
                     <div className="flex  items-center gap-2">
                       <button
                         onClick={() => setEditingItem(data)}

@@ -17,6 +17,7 @@ import axios from "axios";
 import Sort from "../component/Sort";
 import UpdateApply from "../component/UpdateApply";
 import UpdateMarathon from "../component/UpdateMarathon";
+import Upcoming from "../component/Upcoming";
 
 
 export const router = createBrowserRouter([
@@ -28,6 +29,11 @@ export const router = createBrowserRouter([
                 index:true,
                 Component: Home,
                
+            },
+             {
+              path:'/upcoming',
+            //   loader: ()=> axios(`${import.meta.env.VITE_SERVER}/upcoming`),
+              Component: Upcoming
             },
             {
                 path:'/marathonSort',
@@ -71,6 +77,7 @@ export const router = createBrowserRouter([
                 index: true,
                 element: <Dashboard />
             },
+           
             {
                 path:'/dashboard/add-marathon',
                 Component: AddMarathon

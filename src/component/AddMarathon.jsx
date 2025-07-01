@@ -69,7 +69,7 @@ const AddMarathon = () => {
   };
 
   return (
-    <div className="max-w-3xl bg-blue-200 shadow p-6 rounded-lg">
+    <div className="max-w-3xl bg-blue-200 dark:bg-gray-800 dark:text-white shadow-blue-100 p-6 rounded-lg">
       <h2 className="text-2xl font-bold mb-6">Add New Marathon</h2>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>

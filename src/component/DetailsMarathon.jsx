@@ -109,7 +109,7 @@ const DetailsMarathon = () => {
 </div>
             
             {/* Countdown Timer */}
-            <div className="bg-gray-100 p-4 rounded-lg mb-6">
+            <div className="bg-white dark:bg-gray-900   p-4 rounded-lg mb-6">
                 <h3 className="font-medium mb-3">Time left to start Marathon</h3>
                 <div className="flex justify-between">
                     <div className="text-center">

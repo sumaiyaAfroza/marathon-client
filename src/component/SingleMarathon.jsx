@@ -5,7 +5,6 @@ const SingleMarathon = ({data}) => {
     console.log(data)
     const {_id,image,location,title,endRegDate,startRegDate} = data
 
-
   return (
     <div>
         <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">

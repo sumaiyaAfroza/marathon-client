@@ -1,11 +1,16 @@
-import React from "react";
+import React, { use } from "react";
 import { NavLink, Outlet } from "react-router";
 import Navbar from "../component/Navbar";
 import Footer from "../component/Footer";
+import { ThemeContext } from "../Context/Theme";
+
+
 
 const DashboardLayout = () => {
+  const {theme} = use(ThemeContext)
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-blue-200 to-blue-900">
+    // <div className="min-h-screen flex flex-col bg-gradient-to-b from-blue-200 to-blue-900 ">
+        <div className="min-h-screen flex flex-col bg-gradient-to-b from-blue-100 to-blue-400 dark:from-gray-800 dark:to-gray-900 text-gray-800 dark:text-gray-100" data-theme={theme || 'light'}>
       <Navbar />
       <div className="p-6 text-center border-b border-blue-700">
             <h2 className="text-xl font-bold tracking-wide">🏁 Dashboard</h2>
@@ -14,19 +19,19 @@ const DashboardLayout = () => {
       {/* Dashboard Body */}
       <div className="flex  mx-[100px]">
         {/* Sidebar */}
-        <aside className="w-72 h-[100px]  text-white min-h-screen ">
+        <aside className="w-72 h-[100px]  text-black min-h-screen ">
            <div className="p-6 text-center border-b border-blue-700">
-            <h2 className="text-2xl text-blue-700 font-bold tracking-wide">Marathon Events</h2>
+            <h2 className="text-2xl text-blue-700 dark:text-white font-bold tracking-wide">Marathon Events</h2>
           </div>
 
-          <nav className="flex flex-col gap-2 p-4">
+          <nav className="flex flex-col dark:text-white gap-2 p-4">
             <NavLink
               to="/dashboard/add-marathon"
               className={({ isActive }) =>
                 `px-4 text-lg py-2 rounded-md transition-all ${
                   isActive
                     ? " bg-blue-600 font-semibold"
-                    : "hover:bg-blue-400 hover:text-white "
+                    : "hover:bg-blue-400 hover:text-black "
                 }`
               }
             >
