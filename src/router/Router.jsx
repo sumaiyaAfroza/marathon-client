@@ -32,7 +32,6 @@ export const router = createBrowserRouter([
             },
              {
               path:'/upcoming',
-            //   loader: ()=> axios(`${import.meta.env.VITE_SERVER}/upcoming`),
               Component: Upcoming
             },
             {
@@ -84,7 +83,6 @@ export const router = createBrowserRouter([
             },
             {
                 path:'/dashboard/my-marathons',
-                // loader:({params})=>axios(`${import.meta.env.VITE_SERVER}/dashboard/my-marathons/${params.id}`),  
                 Component: MyMarathonList
             },
             {

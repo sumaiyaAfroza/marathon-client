@@ -17,8 +17,9 @@ const RegisterMarathon = () => {
     axios
       .get(`${import.meta.env.VITE_SERVER}/marathonRegister/${id}`)
       .then((res) => setItem(res.data))
-      .catch((err) => console.error(err));
+      .catch((err) => console.error(err)); 
   }, [id]);
+
 
   // handle form submit
   const handleRegister = async (e) => {
@@ -93,8 +94,6 @@ const RegisterMarathon = () => {
             className="w-full p-2 border rounded text-gray-800 dark:text-gray-200"
             readOnly
             value={marathonStartDate ? format(new Date(marathonStartDate), 'dd MMM yyyy, hh:mm a'):''}
-
-            // value={startRegDate ? format(new Date(startRegDate), 'dd MMM yyyy, hh:mm a') : ''}
           />
         </div>
 
@@ -154,7 +153,3 @@ const RegisterMarathon = () => {
 };
 
 export default RegisterMarathon;
-
-
-
-

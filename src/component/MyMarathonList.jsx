@@ -12,6 +12,7 @@ const MyMarathonList = () => {
   const [editingItem, setEditingItem] = useState(null);
   const [deletingItemId, setDeletingItemId] = useState(null); // 🆕
 
+
   useEffect(() => {
     const fetchList = async () => {
       try {
@@ -22,11 +23,11 @@ const MyMarathonList = () => {
         console.error('Error fetching marathon list:', error);
       }
     };
-
     if (user?.email) {
       fetchList();
     }
   }, [user?.email]);
+
 
   const handleDelete = async () => {
     try {
@@ -42,6 +43,7 @@ const MyMarathonList = () => {
     setList(prev => prev.map(item => item._id === id ? { ...item, ...updatedItem } : item));
   };
 
+  
   return (
     <div className="p-6 bg-blue-100 dark:bg-gray-700">
       <h1 className="text-2xl font-bold mb-6">Your Created Marathons</h1>

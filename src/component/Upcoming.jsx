@@ -31,7 +31,7 @@ const Upcoming = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
-      <h2 className="text-3xl font-bold mb-6 text-center text-blue-800">Upcoming Marathons</h2>
+      <h2 className="text-3xl font-bold mb-6 text-center text-blue-700">Upcoming Marathons</h2>
 
       {loading ? (
         <p className="text-center text-gray-400">Loading...</p>
@@ -42,24 +42,24 @@ const Upcoming = () => {
           {marathons.map((marathon) => (
             <div
               key={marathon._id}
-              className="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-lg transition"
+              className="bg-white shadow-md rounded-lg  dark:bg-gray-700 overflow-hidden hover:shadow-lg transition"
             >
-              <div className="relative">
+              <div className=" relative">
                 <img
                   src={marathon.image}
                   alt={marathon.title}
                   className="w-full h-56 object-cover"
                 />
-                <div className="absolute top-0 left-0 bg-blue-600 text-white px-3 py-1 rounded-br-lg text-sm">
+                <div className="absolute top-0 left-0 bg-blue-700 text-white px-3 py-1 rounded-br-lg text-sm">
                   {format(new Date(marathon.marathonStartDate), "MMM d, yyyy")}
                 </div>
               </div>
               <div className="p-4">
-                <h3 className="text-xl font-semibold mb-2 text-blue-700">
+                <h3 className="text-xl  dark:text-white font-semibold mb-2 text-blue-700">
                   {marathon.title}
                 </h3>
-                <p className="text-gray-600 mb-1">📍 {marathon.location}</p>
-                <p className="text-sm text-gray-500">
+                <p className="text-gray-600  dark:text-white mb-1">📍 {marathon.location}</p>
+                <p className="text-sm  dark:text-white text-gray-500">
                   Registration: {format(new Date(marathon.startRegDate), "MMM d")} –{" "}
                   {format(new Date(marathon.endRegDate), "MMM d")}
                 </p>
