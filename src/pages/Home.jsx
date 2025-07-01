@@ -5,11 +5,15 @@ import Sort from "../component/Sort";
 import Upcoming from "../component/Upcoming";
 import Extra from "../component/Extra";
 import ExtraSection from "../component/Extrasection";
+import { Helmet } from "react-helmet";
 
 const Home = () => {
 
   return (
     <div>
+      <Helmet>
+      <title>Home</title>
+      </Helmet>
       <Banner></Banner>
       <div className="text-center space-y-4 mt-24">
         <h1 className="font-bold text-blue-700 text-3xl "> Global Marathon Spectacular 2025</h1>

@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { format } from 'date-fns';
+import { Helmet } from 'react-helmet';
 // import { format, parseISO, isBefore, isAfter } from 'date-fns';
 
 const DetailsMarathon = () => {
@@ -72,6 +73,9 @@ const DetailsMarathon = () => {
 
     return (
         <div className="max-w-2xl mx-auto p-4">
+            <Helmet>
+                <title>Marathon Details</title>
+            </Helmet>
             {/* Title and Description */}
             <img src={image} alt="" />
             <h1 className="text-2xl font-bold mb-2">{title}</h1>
@@ -147,20 +151,8 @@ const DetailsMarathon = () => {
                     Registration Closed
                 </button>
             )}
-            {/* <button
-                // onClick={handleRegister}
-                disabled={!isRegistrationOpen}
-                className={`w-full py-2 px-4 rounded-md font-medium ${
-                    isRegistrationOpen
-                        ? 'bg-blue-600 text-white hover:bg-blue-700'
-                        : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                }`}
-            >
-                {isRegistrationOpen ? 'Register Now' : 'Registration Closed'}
-            </button> */}
         </div>
     );
 };
 
 export default DetailsMarathon;
-

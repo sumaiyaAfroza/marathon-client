@@ -4,6 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import axios from "axios";
 import Swal from "sweetalert2"; // ✅ SweetAlert2 import
 import { AuthContext } from "../Context/AuthProvider";
+import { Helmet } from "react-helmet";
 
 const AddMarathon = () => {
   const { user } = useContext(AuthContext);
@@ -70,6 +71,9 @@ const AddMarathon = () => {
 
   return (
     <div className="max-w-3xl bg-blue-200 dark:bg-gray-800 dark:text-white shadow-blue-100 p-6 rounded-lg">
+      <Helmet>
+        <title>Add Marathon</title>
+      </Helmet>
       <h2 className="text-2xl font-bold mb-6">Add New Marathon</h2>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>

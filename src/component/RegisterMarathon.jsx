@@ -5,6 +5,7 @@ import { format } from 'date-fns';
 import Lottie from "lottie-react";
 import regMarathon from '../assets/regmarathon.json';
 import { AuthContext } from "../Context/AuthProvider";
+import { Helmet } from "react-helmet";
 
 const RegisterMarathon = () => {
   const { user } = useContext(AuthContext);
@@ -55,6 +56,9 @@ const RegisterMarathon = () => {
 
   return (
     <div className="flex flex-col md:flex-row items-center justify-center gap-12 max-w-6xl mx-auto p-4">
+      <Helmet>
+        <title>Register</title>
+      </Helmet>
       {/* Lottie animation */}
       <div className="w-full md:w-1/2">
         <Lottie className="h-[500px]" animationData={regMarathon} loop={true} />

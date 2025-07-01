@@ -22,20 +22,3 @@ const Theme = ({ children }) => {
 };
 
 export default Theme;
-
-
-// import React, { createContext, useState } from 'react'
-
-
-// export const ThemeContext = createContext({})
-
-
-// const Theme = ({children}) => {
-//     const [theme,setTheme] = useState(localStorage.getItem('mode'))
-
-//   return (
-//     <ThemeContext value={{theme,setTheme}} >{children}</ThemeContext>
-//   )
-// }
-
-// export default Theme

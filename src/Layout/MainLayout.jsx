@@ -6,19 +6,13 @@ import { ThemeContext } from '../Context/Theme'
 import Footer from '../component/Footer'
 
 
-
-
-
 const MainLayout = () => {
   const {theme} = use(ThemeContext)
   return (
-    <div className='bg-gray-200 dark:bg-gray-800 w-full min-h-screen' data-theme={theme || 'light'}>
+    <div className='bg-blue-200 dark:bg-gray-800 w-full min-h-screen' data-theme={theme || 'light'}>
        
        <Navbar></Navbar>
        <Outlet></Outlet>
-       {/* <MarathonFAQs></MarathonFAQs> */}
-    
-    
        <Footer></Footer>
         
     </div>

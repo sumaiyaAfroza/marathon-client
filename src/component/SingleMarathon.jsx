@@ -1,12 +1,14 @@
 import React from 'react'
 import { Link } from 'react-router'
+import Loading from './Loading'
 
 const SingleMarathon = ({data}) => {
     console.log(data)
     const {_id,image,location,title,endRegDate,startRegDate} = data
-
+      
   return (
     <div>
+      
         <div className="bg-white dark:bg-gray-700  rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
       {/* Marathon Image */}
       <div className="h-48 overflow-hidden">
